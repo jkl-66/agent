@@ -1,0 +1,28 @@
+# data, weights and results stay out of the repository
+/data/
+/outputs/
+/programs/_llm/
+/programs/compiled/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.nii
+*.nii.gz
+*.dcm
+
+# secrets
+.env
+.env.*
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/

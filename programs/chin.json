@@ -1,0 +1,14 @@
+{
+  "landmark": "chin",
+  "definition": "The lowest point of the mandibular symphysis on the midsagittal plane.",
+  "steps": [
+    {"id": "man", "op": "structure", "name": "mandible"},
+    {"id": "front", "op": "extreme_fraction", "in": "man", "direction": "anterior", "frac": 0.1},
+    {"id": "mid", "op": "median_point", "in": "front"},
+    {"id": "sagittal", "op": "slab", "in": "man", "through": "mid", "direction": "right", "half_width_mm": 2.0},
+    {"id": "low", "op": "extreme_band", "in": "sagittal", "direction": "inferior", "width_mm": 3.0},
+    {"id": "p", "op": "centroid", "in": "low"}
+  ],
+  "output": "p",
+  "provenance": {"author": "hand-written", "date": "2026-11-21", "note": "same computation as cephlink/ct/mandible.py"}
+}

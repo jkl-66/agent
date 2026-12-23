@@ -1,0 +1,64 @@
+{
+  "landmark": "chin",
+  "definition": "The lowest point of the mandibular symphysis on the midsagittal plane.",
+  "steps": [
+    {
+      "id": "mand",
+      "op": "structure",
+      "name": "mandible"
+    },
+    {
+      "id": "ant",
+      "op": "extreme_band",
+      "in": "mand",
+      "direction": "anterior",
+      "width_mm": 8.0
+    },
+    {
+      "id": "mid",
+      "op": "median_point",
+      "in": "ant"
+    },
+    {
+      "id": "midsag",
+      "op": "slab",
+      "in": "mand",
+      "through": "mid",
+      "direction": "right",
+      "half_width_mm": 2.0
+    },
+    {
+      "id": "lowest",
+      "op": "extreme_band",
+      "in": "midsag",
+      "direction": "inferior",
+      "width_mm": 3.0
+    },
+    {
+      "id": "chin_point",
+      "op": "centroid",
+      "in": "lowest"
+    }
+  ],
+  "output": "chin_point",
+  "provenance": {
+    "author": "deepseek-flash",
+    "date": "2026-11-21",
+    "setting": "k-shot",
+    "dev_score": {
+      "n": 8,
+      "failed": 0,
+      "mean_mm": 1.8639170012853041,
+      "offset_mm": [
+        -0.26,
+        0.31,
+        -0.0
+      ],
+      "abs_mm": [
+        0.29,
+        0.56,
+        1.5
+      ]
+    }
+  }
+}

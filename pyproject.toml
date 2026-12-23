@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cephlink"
+version = "0.1.0"
+description = "Certified operators for cephalometric reading: clinical steps as operators, any order, P(commit and wrong) <= alpha"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+ops = ["scikit-learn>=1.1", "matplotlib>=3.5"]
+tools = ["torch>=1.12", "pillow>=9"]
+ct = ["SimpleITK>=2.2", "scipy>=1.8", "pandas>=1.4", "antspyx>=0.4", "torch>=1.12"]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cephlink = "cephlink.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cephlink*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

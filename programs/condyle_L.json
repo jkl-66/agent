@@ -1,0 +1,15 @@
+{
+  "landmark": "condyle_L",
+  "definition": "The centre of the top of the left condylar head of the mandible.",
+  "steps": [
+    {"id": "man", "op": "structure", "name": "mandible"},
+    {"id": "chin", "op": "landmark", "name": "chin"},
+    {"id": "half", "op": "beyond", "in": "man", "of": "chin", "direction": "left", "min_mm": 10.0},
+    {"id": "far", "op": "farthest_from", "in": "half", "of": "chin"},
+    {"id": "head", "op": "within", "in": "half", "of": "far", "radius_mm": 15.0},
+    {"id": "top", "op": "extreme_band", "in": "head", "direction": "superior", "width_mm": 0.5},
+    {"id": "p", "op": "centroid", "in": "top"}
+  ],
+  "output": "p",
+  "provenance": {"author": "hand-written", "date": "2026-11-21", "note": "same computation as cephlink/ct/mandible.py"}
+}

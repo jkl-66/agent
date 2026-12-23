@@ -1,0 +1,18 @@
+{
+  "_note": "Written definitions the programs are compiled from. Wording is provisional until confirmed by the clinicians and given a literature citation.",
+  "chin": {
+    "definition": "The lowest point of the mandibular symphysis on the midsagittal plane.",
+    "structures": ["mandible"],
+    "pddca": "P1"
+  },
+  "condyle_R": {
+    "definition": "The centre of the top of the right condylar head of the mandible.",
+    "structures": ["mandible"],
+    "pddca": "P2"
+  },
+  "condyle_L": {
+    "definition": "The centre of the top of the left condylar head of the mandible.",
+    "structures": ["mandible"],
+    "pddca": "P3"
+  }
+}

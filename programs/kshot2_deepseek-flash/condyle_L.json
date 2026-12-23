@@ -1,0 +1,117 @@
+{
+  "landmark": "condyle_L",
+  "definition": "The centre of the top of the left condylar head of the mandible.",
+  "steps": [
+    {
+      "id": "mand",
+      "op": "structure",
+      "name": "mandible"
+    },
+    {
+      "id": "chin_pt",
+      "op": "landmark",
+      "name": "chin"
+    },
+    {
+      "id": "left_mand",
+      "op": "beyond",
+      "in": "mand",
+      "of": "chin_pt",
+      "direction": "left",
+      "min_mm": 0.0
+    },
+    {
+      "id": "upper",
+      "op": "extreme_fraction",
+      "in": "left_mand",
+      "direction": "superior",
+      "frac": 0.3
+    },
+    {
+      "id": "posterior_upper",
+      "op": "extreme_band",
+      "in": "upper",
+      "direction": "posterior",
+      "width_mm": 15.0
+    },
+    {
+      "id": "head",
+      "op": "extreme_band",
+      "in": "posterior_upper",
+      "direction": "superior",
+      "width_mm": 10.0
+    },
+    {
+      "id": "center",
+      "op": "median_point",
+      "in": "head"
+    },
+    {
+      "id": "sagittal",
+      "op": "slab",
+      "in": "head",
+      "through": "center",
+      "direction": "right",
+      "half_width_mm": 4.5
+    },
+    {
+      "id": "central",
+      "op": "slab",
+      "in": "sagittal",
+      "through": "center",
+      "direction": "anterior",
+      "half_width_mm": 4.5
+    },
+    {
+      "id": "top_layer",
+      "op": "extreme_band",
+      "in": "central",
+      "direction": "superior",
+      "width_mm": 0.0
+    },
+    {
+      "id": "top_pt",
+      "op": "centroid",
+      "in": "top_layer"
+    },
+    {
+      "id": "cap",
+      "op": "extreme_band",
+      "in": "central",
+      "direction": "superior",
+      "width_mm": 3.0
+    },
+    {
+      "id": "cap_pt",
+      "op": "centroid",
+      "in": "cap"
+    },
+    {
+      "id": "p",
+      "op": "midpoint",
+      "a": "top_pt",
+      "b": "cap_pt"
+    }
+  ],
+  "output": "p",
+  "provenance": {
+    "author": "deepseek-flash",
+    "date": "2026-11-21",
+    "setting": "k-shot",
+    "dev_score": {
+      "n": 8,
+      "failed": 0,
+      "mean_mm": 2.3114261094257724,
+      "offset_mm": [
+        -0.08,
+        0.16,
+        -0.31
+      ],
+      "abs_mm": [
+        0.73,
+        0.63,
+        1.93
+      ]
+    }
+  }
+}

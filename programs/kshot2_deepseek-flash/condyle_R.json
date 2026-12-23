@@ -1,0 +1,71 @@
+{
+  "landmark": "condyle_R",
+  "definition": "The centre of the top of the right condylar head of the mandible.",
+  "steps": [
+    {
+      "id": "mand",
+      "op": "structure",
+      "name": "mandible"
+    },
+    {
+      "id": "mid",
+      "op": "median_point",
+      "in": "mand"
+    },
+    {
+      "id": "right",
+      "op": "beyond",
+      "in": "mand",
+      "of": "mid",
+      "direction": "right",
+      "min_mm": 0.0
+    },
+    {
+      "id": "upper",
+      "op": "extreme_band",
+      "in": "right",
+      "direction": "superior",
+      "width_mm": 35.0
+    },
+    {
+      "id": "post",
+      "op": "extreme_band",
+      "in": "upper",
+      "direction": "posterior",
+      "width_mm": 20.0
+    },
+    {
+      "id": "top",
+      "op": "extreme_band",
+      "in": "post",
+      "direction": "superior",
+      "width_mm": 1.5
+    },
+    {
+      "id": "p",
+      "op": "centroid",
+      "in": "top"
+    }
+  ],
+  "output": "p",
+  "provenance": {
+    "author": "deepseek-flash",
+    "date": "2026-11-21",
+    "setting": "k-shot",
+    "dev_score": {
+      "n": 8,
+      "failed": 0,
+      "mean_mm": 1.4690443662112078,
+      "offset_mm": [
+        -0.77,
+        -0.16,
+        0.75
+      ],
+      "abs_mm": [
+        0.91,
+        0.56,
+        0.75
+      ]
+    }
+  }
+}
